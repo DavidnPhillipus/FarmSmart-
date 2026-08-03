@@ -1,0 +1,124 @@
+Body { 
+Font-family: “Inter”, sans-serif; 
+Margin: 0; 
+Background: #f7faf8; 
+Color: #333; 
+} 
+/* ===== NAVBAR ===== */ 
+.navbar { 
+Display: flex; 
+Align-items: center; 
+Padding: 20px 60px; 
+Background: #ffffff; 
+Box-shadow: 0 1px 8px rgba(0, 0, 0, 0.05); 
+} 
+.logo { 
+Font-weight: 700; 
+Font-size: 1.4rem; 
+Color: #2e7d32; 
+Display: flex; 
+Align-items: center; 
+Gap: 8px; 
+} 
+/* ===== AUTH LAYOUT ===== */ 
+.auth-page { 
+Display: flex; 
+Flex-direction: column; 
+Min-height: 100vh; 
+} 
+.auth-container { 
+Flex: 1; 
+Display: flex; 
+Justify-content: center; 
+Align-items: center; 
+Padding: 60px; 
+} 
+/* ===== CARD ===== */ 
+.auth-card { 
+Background: #ffffff; 
+Padding: 50px 40px; 
+Border-radius: 16px; 
+Box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08); 
+Width: 420px; 
+Text-align: center; 
+Animation: fadeIn 0.3s ease-in-out; 
+} 
+.auth-card h2 { 
+Color: #2e7d32; 
+Font-size: 1.8rem; 
+Margin-bottom: 8px; 
+} 
+.subtitle { 
+Color: #666; 
+Font-size: 0.95rem; 
+Margin-bottom: 32px; 
+} 
+/* ===== FORM ===== */ 
+.form-group { 
+Text-align: left; 
+Margin-bottom: 20px; 
+} 
+Label { 
+Display: block; 
+Font-weight: 500; 
+Margin-bottom: 6px; 
+Color: #333; 
+} 
+Input, 
+Select { 
+Width: 100%; 
+Padding: 12px; 
+Border: none; 
+Border-radius: 8px; 
+Background: #f1f4f2; 
+Font-size: 1rem; 
+Outline: none; 
+Transition: all 0.2s ease; 
+} 
+Input:focus, 
+Select:focus { 
+Background: #e9f5eb; 
+Box-shadow: 0 0 0 2px #a5d6a7; 
+} 
+/* ===== BUTTON ===== */ 
+.btn { 
+Width: 100%; 
+Padding: 14px; 
+Border-radius: 8px; 
+Font-weight: 600; 
+Cursor: pointer; 
+Border: none; 
+Transition: all 0.3s ease; 
+} 
+.btn-primary { 
+Background: #2e7d32; 
+Color: #fff; 
+Font-size: 1rem; 
+} 
+.btn-primary:hover { 
+Background: #256628; 
+} 
+/* ===== FOOTER LINK ===== */ 
+.redirect-text { 
+Margin-top: 20px; 
+Font-size: 0.95rem; 
+} 
+.redirect-text a { 
+Color: #2e7d32; 
+Font-weight: 600; 
+Text-decoration: none; 
+} 
+.redirect-text a:hover { 
+Text-decoration: underline; 
+} 
+/* ===== ANIMATION ===== */ 
+@keyframes fadeIn { 
+From { 
+Opacity: 0; 
+Transform: translateY(10px); 
+} 
+To { 
+Opacity: 1; 
+Transform: translateY(0); 
+} 
+}
