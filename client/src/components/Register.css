@@ -1,0 +1,6 @@
+@import url("../styles/auth.css");
+
+/* Register-specific: wider card for role selection */
+.auth-card {
+  width: 420px;
+}

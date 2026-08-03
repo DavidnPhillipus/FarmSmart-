@@ -1,0 +1,4 @@
+@import url("../styles/global.css");
+
+/* Component-specific styles for AddLivestock */
+.add-livestock-form { width: 100%; background: transparent; }

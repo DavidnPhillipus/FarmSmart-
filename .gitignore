@@ -1,0 +1,24 @@
+node_modules/
+dist/
+build/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+Thumbs.db
+server/uploads/*
+!server/uploads/.gitkeep
+client/dist/
+server/dist/
+.vscode/
+.idea/
+*.tsbuildinfo
+
+# TypeScript emit next to sources / build output
+server/src/**/*.js
+server/src/**/*.js.map
+server/src/**/*.d.ts
+server/src/**/*.d.ts.map
+server/dist/
+server/*.log
