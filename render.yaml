@@ -12,7 +12,8 @@ services:
     buildCommand: |
       cd server && npm install --include=dev && npx prisma generate && npx prisma migrate deploy && npm run build
       cd ../client && npm install --include=dev && npm run build
-    startCommand: npm --prefix server start
+      rm -rf ../server/public && mkdir -p ../server/public && cp -R dist/. ../server/public/
+    startCommand: NODE_ENV=production npm --prefix server start
     healthCheckPath: /api/test
     envVars:
       - key: NODE_ENV

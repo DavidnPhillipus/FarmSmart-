@@ -41,7 +41,13 @@ Make sure `server/.env` is **not** committed (it is in `.gitignore`).
 **Build Command:**
 
 ```bash
-cd server && npm install --include=dev && npx prisma generate && npx prisma migrate deploy && npm run build && cd ../client && npm install --include=dev && npm run build
+cd server && npm install --include=dev && npx prisma generate && npx prisma migrate deploy && npm run build && cd ../client && npm install --include=dev && npm run build && rm -rf ../server/public && mkdir -p ../server/public && cp -R dist/. ../server/public/
+```
+
+**Start Command:**
+
+```bash
+NODE_ENV=production npm --prefix server start
 ```
 
 ## 3. Environment variables (Web Service)

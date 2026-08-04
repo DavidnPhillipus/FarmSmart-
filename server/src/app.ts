@@ -1,6 +1,7 @@
 import express from 'express';
 import dotenv from 'dotenv';
 import cors from 'cors';
+import fs from 'fs';
 import path from 'path';
 import { PrismaClient } from '@prisma/client';
 
@@ -58,14 +59,35 @@ app.use('/api/notifications', notificationRoutes);
 app.use('/api/chat', chatRoutes);
 app.use('/api/admin', adminRoutes);
 
-// Production: serve Vite build from client/dist (single Render Web Service)
-if (process.env.NODE_ENV === 'production') {
-  const clientDist = path.resolve(__dirname, '../../client/dist');
+// Serve Vite build (same Render service for API + UI)
+const clientDistCandidates = [
+  path.resolve(__dirname, '../public'), // preferred: copied into server/public at build time
+  path.resolve(__dirname, '../../client/dist'), // server/dist -> repo/client/dist
+  path.resolve(process.cwd(), '../client/dist'),
+  path.resolve(process.cwd(), 'client/dist'),
+];
+const clientDist = clientDistCandidates.find((dir) =>
+  fs.existsSync(path.join(dir, 'index.html'))
+);
+
+if (clientDist) {
+  console.log(`Serving frontend from ${clientDist}`);
   app.use(express.static(clientDist));
   app.get('*', (req, res, next) => {
     if (req.path.startsWith('/api')) return next();
     res.sendFile(path.join(clientDist, 'index.html'), (err) => {
-      if (err) next();
+      if (err) next(err);
+    });
+  });
+} else {
+  console.warn(
+    'Frontend build not found. Checked:',
+    clientDistCandidates.join(' | ')
+  );
+  app.get('/', (_req, res) => {
+    res.status(404).json({
+      message: 'Frontend build not found. Ensure client was built and NODE_ENV/static paths are correct.',
+      checked: clientDistCandidates,
     });
   });
 }
