@@ -1,3 +1,5 @@
+import { useEffect, useState } from 'react';
+import { FaSeedling } from 'react-icons/fa';
 import { useNavigate } from 'react-router-dom';
 import "./LandingPage.css";
 import digitalFarmerImg from '../assets/digitalfarmer.jpg';
@@ -5,23 +7,97 @@ import whyChooseImg from '../assets/whychoose.jpeg';
 
 const LandingPage = () => {
   const navigate = useNavigate();
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    document.body.classList.toggle('landing-menu-open', menuOpen);
+    return () => document.body.classList.remove('landing-menu-open');
+  }, [menuOpen]);
+
+  useEffect(() => {
+    const onResize = () => {
+      if (window.innerWidth > 900) setMenuOpen(false);
+    };
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, []);
+
+  const closeMenu = () => setMenuOpen(false);
+
+  const go = (path: string) => {
+    closeMenu();
+    navigate(path);
+  };
 
   return (
     <div className="landing">
       {/* ===== NAVBAR ===== */}
-      <nav className="navbar">
-        <div className="logo">
-          <span className="logo-icon">🌿</span> FarmSmart
+      <nav className={`navbar ${menuOpen ? 'is-open' : ''}`}>
+        <div className="nav-bar-inner">
+          <a href="#home" className="logo" onClick={closeMenu}>
+            <FaSeedling className="logo-icon" aria-hidden="true" />
+            <span>FarmSmart</span>
+          </a>
+
+          <button
+            type="button"
+            className={`nav-toggle ${menuOpen ? 'is-open' : ''}`}
+            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={menuOpen}
+            aria-controls="landing-nav-panel"
+            onClick={() => setMenuOpen((v) => !v)}
+          >
+            <span />
+            <span />
+            <span />
+          </button>
+
+          <div className="nav-desktop">
+            <ul className="nav-links">
+              <li><a href="#home">Home</a></li>
+              <li><a href="#about">About</a></li>
+              <li><a href="#features">Features</a></li>
+              <li><a href="#why">Why FarmSmart</a></li>
+            </ul>
+            <div className="nav-buttons">
+              <button type="button" className="nav-btn nav-btn-outline" onClick={() => go('/login')}>Login</button>
+              <button type="button" className="nav-btn nav-btn-primary" onClick={() => go('/register')}>Register</button>
+            </div>
+          </div>
         </div>
-        <ul className="nav-links">
-          <li><a href="#home">Home</a></li>
-          <li><a href="#about">About</a></li>
-          <li><a href="#features">Features</a></li>
-          <li><a href="#why">Why FarmSmart</a></li>
-        </ul>
-        <div className="nav-buttons">
-          <button type="button" className="nav-btn nav-btn-outline" onClick={() => navigate('/login')}>Login</button>
-          <button type="button" className="nav-btn nav-btn-primary" onClick={() => navigate('/register')}>Register</button>
+
+        <div
+          className={`nav-backdrop ${menuOpen ? 'show' : ''}`}
+          onClick={closeMenu}
+          aria-hidden={!menuOpen}
+        />
+
+        <div
+          id="landing-nav-panel"
+          className={`nav-panel ${menuOpen ? 'show' : ''}`}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Site menu"
+        >
+          <div className="nav-panel-header">
+            <span className="logo">
+              <FaSeedling className="logo-icon" aria-hidden="true" />
+              <span>FarmSmart</span>
+            </span>
+            <button type="button" className="nav-panel-close" onClick={closeMenu} aria-label="Close menu">
+              ✕
+            </button>
+          </div>
+          <ul className="nav-panel-links">
+            <li><a href="#home" onClick={closeMenu}>Home</a></li>
+            <li><a href="#about" onClick={closeMenu}>About</a></li>
+            <li><a href="#features" onClick={closeMenu}>Features</a></li>
+            <li><a href="#why" onClick={closeMenu}>Why FarmSmart</a></li>
+          </ul>
+          <div className="nav-panel-actions">
+            <button type="button" className="nav-btn nav-btn-outline" onClick={() => go('/login')}>Login</button>
+            <button type="button" className="nav-btn nav-btn-primary" onClick={() => go('/register')}>Register</button>
+          </div>
         </div>
       </nav>
 

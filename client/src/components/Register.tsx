@@ -1,4 +1,5 @@
 import React, { useState, useContext } from "react";
+import { FaSeedling } from 'react-icons/fa';
 import { useNavigate } from 'react-router-dom';
 import { AuthContext, homePathForRole } from '../context/AuthContext';
 import "./Register.css";
@@ -47,7 +48,7 @@ const Register: React.FC = () => {
     <div className="auth-page">
       <nav className="navbar">
         <div className="logo">
-          <span className="logo-icon">🌿</span> FarmSmart
+          <FaSeedling className="logo-icon" aria-hidden="true" /> FarmSmart
         </div>
       </nav>
 
